@@ -1,0 +1,13 @@
+{
+  "name": "ordinary-server",
+  "version": "1.0.0",
+  "description": "Backend for Ordinary multiplayer drawing and guessing game",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

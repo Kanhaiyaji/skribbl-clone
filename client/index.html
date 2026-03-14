@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordinary - Lobby</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page lobby-page">
+      <section class="card lobby-card">
+        <h1>Ordinary</h1>
+        <p class="subtitle">Multiplayer drawing and guessing</p>
+        <p id="deployBadge" class="deploy-badge">Environment: Detecting...</p>
+
+        <label for="playerName">Your name</label>
+        <input id="playerName" type="text" maxlength="20" placeholder="Enter your name" />
+
+        <label for="roomCode">Room code (for join)</label>
+        <input id="roomCode" type="text" maxlength="8" placeholder="ABCDE" />
+
+        <div class="actions">
+          <button id="createRoomBtn" class="btn primary">Create Room</button>
+          <button id="joinRoomBtn" class="btn">Join Room</button>
+        </div>
+
+        <div class="share-box">
+          <button id="copyDeployUrlBtn" class="btn small">Copy Game Link</button>
+          <p id="shareStatus" class="share-status">Share this link with friends to join your hosted game.</p>
+        </div>
+
+        <p id="lobbyError" class="error"></p>
+      </section>
+    </main>
+
+    <script src="lobby.js"></script>
+  </body>
+</html>

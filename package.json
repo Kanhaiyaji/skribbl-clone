@@ -1,0 +1,10 @@
+{
+  "name": "ordinary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ordinary multiplayer drawing and guessing game",
+  "scripts": {
+    "start": "npm --prefix server start",
+    "install:server": "npm --prefix server install"
+  }
+}

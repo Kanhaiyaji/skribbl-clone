@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ordinary
+    runtime: node
+    plan: free
+    buildCommand: npm run install:server
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production

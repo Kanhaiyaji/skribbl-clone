@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordinary - Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page game-page">
+      <header class="topbar card">
+        <div>
+          <h1>Ordinary</h1>
+          <p id="roomDisplay">Room: ---</p>
+        </div>
+        <div class="top-stats">
+          <p id="roundDisplay">Round: 0/0</p>
+          <p id="timerDisplay">Time: 60</p>
+          <button id="copyRoomBtn" class="btn small">Copy Room Code</button>
+        </div>
+      </header>
+
+      <section class="status card">
+        <p id="turnDisplay">Waiting for players...</p>
+        <p id="wordDisplay">Word: _ _ _ _ _</p>
+      </section>
+
+      <section class="layout">
+        <div class="left-panel">
+          <section class="card canvas-card">
+            <div class="canvas-toolbar">
+              <div class="tool-group" role="group" aria-label="Drawing tools">
+                <button id="penToolBtn" class="btn small primary">Pen</button>
+                <button id="eraserToolBtn" class="btn small">Eraser</button>
+                <button id="fillToolBtn" class="btn small">Fill</button>
+                <button id="undoBtn" class="btn small">Undo</button>
+              </div>
+              <label for="colorPicker">Color</label>
+              <input id="colorPicker" type="color" value="#111111" />
+              <label for="brushSize">Brush</label>
+              <input id="brushSize" type="range" min="1" max="20" value="4" />
+              <button id="clearCanvasBtn" class="btn small">Clear</button>
+            </div>
+            <p class="toolbar-hint">Shortcuts: P (Pen), E (Eraser), F (Fill), Ctrl+Z (Undo)</p>
+            <canvas id="board" width="900" height="540"></canvas>
+          </section>
+        </div>
+
+        <aside class="right-panel">
+          <section class="card panel">
+            <h2>Room Settings</h2>
+            <div class="settings-grid">
+              <label for="roundDurationInput">Round Time (seconds)</label>
+              <input id="roundDurationInput" type="number" min="20" max="180" step="5" value="60" />
+              <label for="maxRoundsInput">Total Rounds</label>
+              <input id="maxRoundsInput" type="number" min="3" max="15" step="1" value="6" />
+              <button id="saveSettingsBtn" class="btn small">Save Settings</button>
+              <p id="settingsHint" class="settings-hint">Only host can update settings between rounds.</p>
+            </div>
+          </section>
+
+          <section class="card panel">
+            <h2>Players</h2>
+            <ul id="playersList"></ul>
+          </section>
+
+          <section class="card panel">
+            <h2>Leaderboard</h2>
+            <ol id="leaderboardList"></ol>
+          </section>
+
+          <section class="card panel chat-panel">
+            <h2>Chat / Guesses</h2>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" type="text" maxlength="120" placeholder="Type your guess..." />
+              <button type="submit" class="btn small primary">Send</button>
+            </form>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <section id="endGameModal" class="modal hidden">
+      <div class="modal-card card">
+        <h2 id="winnerTitle">Game Over</h2>
+        <p id="winnerSubtitle">Final leaderboard</p>
+        <ol id="finalLeaderboardList" class="final-leaderboard"></ol>
+        <div class="modal-actions">
+          <button id="restartGameBtn" class="btn primary hidden">Play Again</button>
+          <button id="backToLobbyBtn" class="btn">Back to Lobby</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

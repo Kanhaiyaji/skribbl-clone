@@ -1,5 +1,5 @@
 
-Link :- [https://ordinary.onrender.com/](https://ordinary.onrender.com/)
+Link :- https://skribbl-clone-3hu4.onrender.com
 
 # Ordinary
 
